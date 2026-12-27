@@ -1,5 +1,6 @@
-const CACHE = 'cookbook-v1';
+const CACHE = 'cookbook-v2';
 const PRECACHE = [
+  "./recipes.json",
   './',
   './index.html',
   './css/style.css',
