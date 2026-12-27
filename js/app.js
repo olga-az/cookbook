@@ -12,7 +12,30 @@
   let recipes = load();
   let pinHash = localStorage.getItem(PIN_KEY) || null;
 
-  function load() {
+  // --- Импорт рецептов из recipes.json (один раз, при первом открытии) ---
+(function importRecipesJson() {
+  const KEY = 'cb_recipes';
+  const IMPORTED = 'cb_imported_recipes';
+  try {
+    if (localStorage.getItem(IMPORTED)) return; // уже импортировали
+    fetch('recipes.json')
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then((arr) => {
+        if (!Array.isArray(arr) || !arr.length) return;
+        const existing = JSON.parse(localStorage.getItem(KEY) || '[]');
+        const seen = new Set(existing.map(x => x.id));
+        const fresh = arr.filter(x => x.id && !seen.has(x.id));
+        if (!fresh.length) { localStorage.setItem(IMPORTED, '1'); return; }
+        const merged = [...fresh, ...existing];
+        localStorage.setItem(KEY, JSON.stringify(merged));
+        localStorage.setItem(IMPORTED, '1');
+        console.log('Импортировано рецептов из recipes.json:', fresh.length);
+      })
+      .catch(() => {}); // файла нет / сеть недоступна — молча пропускаем
+  } catch (e) {}
+})();
+
+function load() {
     try {
       const raw = localStorage.getItem(STORE_KEY);
       if (!raw) return [];
