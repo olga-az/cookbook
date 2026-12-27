@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Куринарная книга by Ola</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="theme-color" content="#d97b3f">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Куринарная книга by Ola</h1>
+    <button id="btn-add" class="btn btn-primary" aria-label="Добавить рецепт">+ Новый рецепт</button>
+  </header>
+
+  <main class="container">
+    <section class="search-bar">
+      <input type="search" id="search-input" placeholder="Поиск: название, хештег, категория…">
+    </section>
+
+    <section class="recipe-list" id="recipe-list">
+      <!-- карточки рендерит JS -->
+    </section>
+
+    <nav class="pagination" id="pagination"></nav>
+  </main>
+
+  <!-- Модалка: создание / редактирование -->
+  <dialog id="recipe-modal" class="modal">
+    <form method="dialog" class="modal-form">
+      <h2 id="modal-title">Новый рецепт</h2>
+      <label>Название
+        <input type="text" id="f-title" required>
+      </label>
+      <label>Фотография
+        <input type="file" id="f-photo" accept="image/*">
+        <img id="f-photo-preview" class="photo-preview" alt="">
+      </label>
+      <label>Категория
+        <select id="f-category" required>
+          <option value="">— выбрать —</option>
+        </select>
+      </label>
+      <label>Хештеги (через запятую)
+        <input type="text" id="f-tags" placeholder="#выпечка, #ужин">
+      </label>
+      <label>Ингредиенты (по одному в строке)
+        <textarea id="f-ingredients" rows="4" placeholder="200 г муки\n2 яйца\n100 мл молока"></textarea>
+      </label>
+      <label>Шаги приготовления (по одному в строке)
+        <textarea id="f-steps" rows="6" placeholder="1. Смешать…\n2. Выпекать…"></textarea>
+      </label>
+      <label>Источник (ссылка)
+        <input type="url" id="f-source" placeholder="https://…">
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="btn-cancel">Отмена</button>
+        <button type="submit" class="btn btn-primary" id="btn-save">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Модалка: пин-код -->
+  <dialog id="pin-modal" class="modal">
+    <form method="dialog" class="modal-form">
+      <h2>Подтверждение действия</h2>
+      <label>Пин-код
+        <input type="password" id="pin-input" inputmode="numeric" maxlength="6" required>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="btn-pin-cancel">Отмена</button>
+        <button type="submit" class="btn btn-primary">ОК</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/app.js" type="module"></script>
+</body>
+</html>
